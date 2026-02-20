@@ -140,7 +140,8 @@ If anyone wants to build their own version, adapt ours, or collaborate on improv
 Would also love feedback from Glowmarkt devs or other community hall voluntunteers!
 
 ---
-
+This project is licensed under the Creative Commons 
+Attribution–NonCommercial 4.0 International License (CC BY-NC 4.0).
 
 
 
