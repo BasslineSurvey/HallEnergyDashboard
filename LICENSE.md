@@ -1,6 +1,6 @@
 Creative Commons Attribution-NonCommercial 4.0 International Public License
 
-Copyright (c) 2026
+Copyright (c) 2026 
 
 You are free to:
   • Share — copy and redistribute the material in any medium or format
@@ -28,4 +28,5 @@ Notices:
 
 A copy of the full legal code is available at:
 https://creativecommons.org/licenses/by-nc/4.0/legalcode
+
 
