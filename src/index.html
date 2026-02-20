@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <title>Hall Energy Dashboard</title>
+</head>
+
+<body class="bg-gray-50 p-6 font-sans">
+  <h1 class="text-3xl font-bold mb-4">Hall Energy & Occupancy Dashboard</h1>
+
+  <!-- INFO BUTTON -->
+  <button onclick="toggleInfo()" class="underline text-blue-600 text-sm">What is fuzzy matching?</button>
+
+  <div id="info-modal" class="hidden bg-white border p-4 rounded mt-3 max-w-xl">
+    <h2 class="font-bold text-lg mb-2">About Fuzzy Matching</h2>
+    <p class="text-sm text-gray-700">
+      This project uses a simple <strong>± time buffer</strong> around booking events.
+      It is not true fuzzy logic — it simply captures electricity used shortly before
+      or after bookings (e.g., heating warm‑up).
+      <br><br>
+      <strong>Important:</strong>  
+      - Does not resolve overlapping bookings.  
+      - Assumes hall users have <strong>exclusive use</strong> of the electricity supply.  
+      - No apportioning across multiple concurrent users.
+    </p>
+    <button onclick="toggleInfo()" class="mt-2 text-sm bg-gray-200 px-3 py-1 rounded">Close</button>
+  </div>
+
+  <!-- Dashboard -->
+  <div class="mt-6">
+    <label class="block text-sm mb-1">Select range:</label>
+    <select id="days" class="border p-1 rounded text-sm">
+      <option value="7">Last 7 days</option>
+      <option value="14">Last 14 days</option>
+      <option value="30" selected>Last 30 days</option>
+      <option value="90">Last 90 days</option>
+    </select>
+    <button onclick="loadData()" class="ml-3 bg-blue-600 text-white px-3 py-1 rounded text-sm">Refresh</button>
+  </div>
+
+  <div id="chart-area" class="mt-8">
+    <canvas id="usageChart"></canvas>
+  </div>
+
+  <script>
+    function toggleInfo() {
+      document.getElementById("info-modal").classList.toggle("hidden");
+    }
+
+    function loadData() {
+      const days = parseInt(document.getElementById("days").value);
+      google.script.run.withSuccessHandler(render).getDashboardData(days);
+    }
+
+    let chart;
+
+    function render(data) {
+      if (chart) chart.destroy();
+
+      const ctx = document.getElementById('usageChart').getContext('2d');
+      chart = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: data.timeSeriesData.map(d => new Date(d.timestamp).toLocaleString()),
+          datasets: [{
+            label: 'Power Usage (kWh)',
+            data: data.timeSeriesData.map(d => d.usage),
+            backgroundColor: data.timeSeriesData.map(d =>
+              !d.isScheduled ? 'rgba(239,68,68,0.9)' :
+              d.isAssociated ? 'rgba(96,165,250,0.7)' :
+                               'rgba(59,130,246,0.9)'
+            )
+          }]
+        },
+        options: { responsive: true }
+      });
+    }
+
+    window.onload = loadData;
+  </script>
+
+</body>
+</html>
