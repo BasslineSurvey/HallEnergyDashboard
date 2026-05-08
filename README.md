@@ -2,7 +2,7 @@
 
 Google Apps Script project that automatically:
 - Fetches half-hourly electricity readings from Glowmarkt daily
-- Writes usage into a dedicated google Calendar for everyones visility  
+- Writes usage into a dedicated google Calendar for everyones visibility  
 - Attributes usage to hall Booking Calendar events in google calendar using a ± time buffer  
 - Displays a dashboard with allocated, associated, unallocated, and low‑usage events  
 
